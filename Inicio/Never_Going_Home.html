@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Never Going Home — Arcanum del Rol</title>
+
+  <link rel="icon" type="image/webp" href="../imagenes/01_Icono_Pestaña.webp">
+
+  <style>
+    :root {
+      --bg-color: #111;
+      --surface-color: #181818;
+      --card-color: #1b1b1b;
+      --border-color: #333;
+      --card-border-color: #34302d;
+      --control-border-color: #45413d;
+      --heading-color: #c9b9a5;
+      --text-color: #e5e0d8;
+      --muted-text: #aaa49b;
+      --accent-color: #a65c52;
+      --accent-light: #c86f64;
+      --bone-color: #9e968b;
+      --font-family: "Barlow", "Barlow Semi Condensed", sans-serif;
+    }
+
+        body {
+      max-width: 900px;
+      margin: 0px auto;
+      padding: 0px;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-family);
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10px;
+      z-index: -2;
+      background-image: url("../imagenes/Mundo_de_Tinieblas_Fondo.png");
+      background-repeat: repeat;
+      background-position: center;
+      background-size: 494px 505px;
+      filter: blur(2px);
+      opacity: 0.90;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+    
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(17, 17, 17, 0.72);
+      pointer-events: none;
+    }
+    a {
+      color: var(--accent-color);
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--heading-color);
+    }
+    h4 {
+      margin: 22px 0 10px;
+      color: var(--heading-color);
+      font-size: 1.05em;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    h5 {
+      margin: 19px 0 8px;
+      color: var(--heading-color);
+      font-size: 1.05em;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    ul,
+    ol {
+      margin-bottom: 20px;
+      padding-left: 25px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    /* =========================================================
+       Cabecera
+       ========================================================= */
+    .hero-cabecera {
+      position: sticky;
+      top: -230px;
+      z-index: 1000;
+      box-sizing: border-box;
+      width: 100vw;
+      height: 300px;
+      margin: 0 0 30px calc(50% - 50vw);
+      overflow: hidden;
+      border-bottom: 2px solid var(--accent-color);
+      text-align: center;
+    }
+
+     .cabecera {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.45);
+    }
+
+     .hero-contenido {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+ 
+    .hero-contenido h1 {
+      margin: 0;
+      color: var(--heading-color);
+      font-size: clamp(35px, 5vw, 46px);
+      font-weight: normal;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--text-color);
+      font-size: 18px;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+    }
+
+     .hero-nav {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      box-sizing: border-box;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 12px;
+      margin: 0;
+      padding: 8px;
+      background: rgba(17, 17, 17, 0);
+      backdrop-filter: blur(0px);
+      }
+
+    .btn-cabecera {
+      padding: 7px 16px;
+      border: 1px solid var(--accent-color);
+      border-radius: 4px;
+      background: rgba(17, 17, 17, 0.85);
+      color: #e5e0d8;
+      font-family: "Barlow", "Barlow Semi Condensed", sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-cabecera:hover {
+      background: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .btn-cabecera:focus-visible {
+      outline: 3px solid var(--accent-light);
+      outline-offset: 4px;
+    }    
+
+    /* Desplegables */
+    details {
+      margin-top: 25px;
+      padding-left: 15px;
+      border-left: 2px solid var(--accent-color);
+    }
+
+    summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      color: var(--accent-color);
+      content: "▸";
+      font-size: 1.3em;
+      line-height: 1.2;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .summary-title {
+      display: block;
+      color: var(--heading-color);
+      font-size: 1.3em;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    summary:hover .summary-title {
+      color: var(--accent-color);
+    }
+
+    .summary-desc {
+      display: block;
+      margin-top: 4px;
+      color: var(--bone-color);
+      font-size: 0.95em;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .details-content {
+      margin-top: 15px;
+      padding-left: 22px;
+    }
+
+    .details-content details .summary-title {
+      font-size: 1em;
+    }
+
+    /* Tablas */
+    table {
+      width: 100%;
+      margin: 25px 0;
+      border-collapse: collapse;
+      font-size: 0.95em;
+    }
+
+    th,
+    td {
+      padding: 12px 15px;
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-color);
+      color: var(--heading-color);
+    }
+
+    main {
+      box-sizing: border-box;
+      min-height: calc(100vh - 300px);
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 15px;
+      color: var(--muted-text);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 650px) {
+      .hero-cabecera {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero-cabecera">
+    <img
+      src="../imagenes/Cazador_LaVenganza5_Wallpaper.jpg"
+      alt=""
+      class="cabecera"
+      fetchpriority="high">
+
+    <div class="hero-contenido">
+      <h1>Never Going Home</h1>
+      <p class="subtitle">Enfrenta horrores sobrenaturales en las trincheras.</p>
+
+      <nav class="hero-nav" aria-label="Navegación principal">
+        <a href="../Inicio.html" class="btn-cabecera">Inicio</a>
+        <a href="../Blog/Entrada.html" class="btn-cabecera">Blog</a>
+        <a href="../Inicio/Sobre_Mi.html" class="btn-cabecera">Sobre Mi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="contenido">
+
+      <p>Never Going Home es un juego de rol de horror que combina los horrores de la Primera Guerra Mundial y sus trincheras con elementos sobrenaturales, ocultismo, locura y criaturas terroríficas. Encarna a soldados que intentan sobrevivir en escenarios donde lo sobrenatural comienza a manifestarse.</p>
+      
+      <h2>“+One System”</h2>
+      <p>El +One System es un sistema de juego de rol creado por Wet Ink Games que combina reservas de dados de seis caras con una baraja de cartas de póker tradicional para gestionar tanto las acciones como el desgaste psicológico de los personajes.</p>
+
+      <details>
+    <summary>
+      <div class="summary-header">
+        <span class="summary-title">MECÁNICAS BÁSICAS</span>
+        <span class="summary-desc">XXXXXXXXX</span>
+      </div>
+    </summary>
+
+    <div class="details-content">
+      <p>Un sistema que combina tres elementos:</p>
+      <ul>
+        <li><strong>Dados de seis caras (D6): </strong>para resolver las acciones de los personajes.</li>
+        <li><strong>Una baraja de póquer: </strong>para representar recuerdos, humanidad, recursos y decisiones.</li>
+        <li><strong>Tres atributos: </strong>Estos representan las capacidades físicas, mentales y emocionales de cada personaje.</li>
+      </ul>
+
+      <p>Por Ejemplo</p>
+      <ul>
+        <li><strong>Situación: </strong>Estás atrapado en un combate, tienes a una criatura a distancia de disparo y decides hacerlo.</li>
+        <li><strong>Establecer la dificultad</strong>El Director determina que la criatura es rápida y está entre el humo, por lo que necesita 2 éxitos (resultados de 5 o 6) para herirla.</li>
+        <li><strong>Estadísticas del personaje: </strong>Tiene 3 en la habilidad Disparar y 4 puntos disponibles en el atributo Agallas (Guts).</li>
+        <li><strong>Resultado inicial: </strong>El jugador tira 3d6 por su nivel en Disparar y obtiene: 4, 4, 2. Obteniendo 0 éxitos</li>
+      <p>El jugador decide gastar puntos de su reserva de Agallas, que representan su temple y concentración bajo fuego:</p>
+        <li><strong>*Gasta 1 punto de Agallas: </strong>Lo usa para sumar +1 al primer 4, convirtiéndolo en un 5 (1er éxito).</li>
+        <li><strong>Gasta otro punto de Agallas: </strong>Lo usa para sumar +1 al segundo 4, convirtiéndolo en otro 5 (2do éxito).</li>
+        <li><strong>Resultado final: </strong>5, 5, 2 -> 2 éxitos. El disparo impacta de lleno y detiene a la criatura.</li>
+        <li><strong>El coste: </strong>La reserva de Agallas del soldado baja de 4 a 2.</li>
+      <p>Logró sobrevivir al encuentro, pero está más agotado y vulnerable para el resto de la misión hasta que pueda descansar o usar una carta de su mano para recuperarse.</p>
+      <p>*Si el jugador hubiese acabado su reserva de agallas antes del encuentro, pudo haber descartartado una carta para sumar +1 a un único resultado de la tirada</p>
+        
+      </ul>
+    </div>
+  </details>
+
+      <details>
+    <summary>
+      <div class="summary-header">
+        <span class="summary-title">COMBATE</span>
+        <span class="summary-desc">XXXXXXXXXXX</span>
+      </div>
+    </summary>
+
+    <div class="details-content">
+      <p></p>
+      <ul>
+        <li></li>
+      </ul>
+    </div>
+  </details>
+
+      <details>
+    <summary>
+      <div class="summary-header">
+        <span class="summary-title">ZZZZZZZ</span>
+        <span class="summary-desc">ZZZZZZZZ</span>
+      </div>
+    </summary>
+
+    <div class="details-content">
+      <p>Cada crónica va escalando en el nivel de desesperación a medida que avanza la urgencia, ansiedad y presión que va experimentando la célula durante una cacería. El Narrador la modifica según cómo se desarrolla la historia y van de 0 a 5, que son utilizados. como dados de desesperación.</p>
+      
+      <p><strong>La Desesperación aumenta cuando las cosas salen mal:</strong></p>
+      <ul>
+        <li>Un cazador sufre heridas graves o muere.</li>
+        <li>La presa consigue escapar.</li>
+        <li>Los cazadores no logran impedir que un inocente resulte herido.</li>
+        <li>La amenaza avanza en sus objetivos a pesar de los esfuerzos de la célula.</li>
+      </ul>
+
+      <p><strong>La Desesperación disminuye cuando las cosas salen bien:</strong></p>
+      <ul>
+        <li>Los cazadores consiguen información importante sobre su presa sin aumentar el Peligro.</li>
+        <li>Protegen a inocentes y cumplen otro objetivo.</li>
+        <li>Consiguen dañar seriamente a la presa o perjudicar sus operaciones.</li>
+      </ul>
+
+      <p><strong>La particularidad es que cuanto más desesperada está la célula, más Dados de Desesperación puede utilizar.</strong></p>
+      <p>Cuando un cazador realiza una acción relacionada con el Campo de su Credo, puede añadir tantos Dados de Desesperación como indique el nivel actual de la célula. Estos dados se lanzan junto con los dados normales. </p>
+      <p>Los resultados de 6 o más cuentan como éxitos, pero obtener un 1 tiene consecuencias especiales. Existen dos posibles consecuencias:</p>
+      <ul>
+        <li><strong>Sobrepasarse: </strong>si la tirada tiene éxito, el jugador puede conservarlo, pero aumenta el nivel de Peligro de la célula. Los cazadores pueden haber dejado rastros, alertado a sus enemigos o comprometido su seguridad.</li>
+        <li><strong>Desesperación: </strong>si la tirada fracasa y obtiene al menos un 1 en los Dados de Desesperación, el personaje entra en un estado de Desesperación y pierde temporalmente la capacidad de utilizar su determinación.</li>
+
+        <p>Esto genera una decisión interesante: ¿arriesgarse a utilizar la desesperación para conseguir algo que parece imposible o actuar con mayor cautela?</p>
+        <p>La pérdida de determinación se puede revertir cumpliendo con la redención ligada a su determinación: </p>
+        <ul>
+          <li>Avaricia: Adquirir recursos de su presa o subordinados.</li>
+          <li>Curiosidad: Descubrir nueva información.</li>
+          <li>Envidia: Ganarse el favor de la presa u obtener parte de su poder.</li>
+          <li>Expiación: Proteger a alguien de la presa, inocente o compañero.</li>
+          <li>Juramento: El cazador hizo un juramento en contra de las criaturas: Mantener un juramento o facilitar su cumplimiento. </li>
+          <li>Orgullo: Superar a la presa en un desafío directo o indirecto.</li>
+          <li>Venganza: Herir a la presa.</li>
+        </ul>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <div class="summary-header">
+        <span class="summary-title">PELIGRO</span>
+        <span class="summary-desc">¿Qué tan expustos están los Cazadores ante sus presas?</span>
+      </div>
+    </summary>
+
+    <div class="details-content">
+      <p>Representa cuánto saben sus enemigos sobre ellos y qué tan expuestos están ante las amenazas que persiguen. A diferencia de la Desesperación, que representa la presión que experimentan los cazadores, el Peligro representa la presión que ejercen sus enemigos sobre ellos va de 0 a 5.</p>
+      <p>El Peligro aumenta principalmente por dos motivos:</p>
+      <ul>
+        <li>Los cazadores se sobrepasan al utilizar Dados de Desesperación.</li>
+        <li>El Narrador determina que una acción o acontecimiento ha expuesto a la célula ante sus enemigos.</li>
+      </ul>
+    </div>
+      <p>El Narrador utiliza este indicador para determinar cómo reaccionan los antagonistas y qué dificultades adicionales enfrenta la célula.</p>
+       <details>
+    <summary>
+      <div class="summary-header">
+        <span class="summary-title">Ejemplo: Desesperación y Peligro</span>
+      </div>
+    </summary>
+
+    <div class="details-content">
+      <p>Imagina una crónica donde los cazadores investigan a un grupo de cultistas.</p>
+      <ul>
+        <li>Desesperación: 1/5 (Poca presión).</li>
+        <li>Peligro 1/5 (Poca exposición).</li>
+      </ul>
+      <p><strong>Primera escena: </strong>los cazadores descubren que los cultistas están preparando un ritual. No consiguen detenerlo y uno de sus integrantes resulta gravemente herido.</p>
+      <ul>
+        <li>Desesperación Sube a 2.</li>
+      </ul>
+      <p><strong>Segunda escena: </strong>un cazador utiliza su Impulso para infiltrarse en el lugar donde se realizará el ritual. Añade 2 Dados de Desesperación.</p>
+      <ul>
+        <li>Tirada normal 5 dados, Dados adicionales 2 dados, Total 7 dados</li>
+      </ul>
+    </div>
+      <p><strong>Resultado: </strong>consigue infiltrarse, pero obtiene un 1 en uno de los Dados de Desesperación. Decide Sobrepasarse y conservar el éxito.</p>
+      <ul>
+        <li>Peligro Sube a 2</li>
+      </ul>
+      <p>Tercera escena: los cultistas descubren que alguien estuvo en sus instalaciones. Comienzan a investigar a los cazadores y preparan una emboscada.</p>
+       </details>
+      </details>
+
+
+      
+<details>
+  <summary>
+    <div class="summary-header">
+      <span class="summary-title">CREACIÓN DE PERSONAJES</span>
+      <span class="summary-desc">
+        No preguntes lo que el mundo necesita. Pregunta lo que te
+        hace sentirte vivo y hazlo. Porque lo que el mundo necesita es
+        gente que se sienta viva.
+        <p>— Howard Thurman</p>
+      </span>
+    </div>
+  </summary>
+
+  <div class="details-content">
+    <details>
+      <summary>
+        <div class="summary-header">
+          <span class="summary-title">CONCEPTO, AMBICIÓN, DESEO Y PIEDRAS DE TOQUE</span>
+          <span class="summary-desc"><em>Los Cazadores luchan por algo, y en esta sección podrás definirlo.</em></span>
+        </div>
+      </summary>    
+      <div class="details-content">
+        <p><strong>CONCEPTO: </strong>es una frase corta que resume quién es tu personaje antes de ser cazador, cuál es su identidad o su rasgo principal y qué lo define.</p>
+        <ul>
+          <li>Resume el rol y la actitud de tu personaje en la mesa.</li>
+          <li>Ayuda a conectar su vida cotidiana o su pasado con la forma en que enfrenta lo sobrenatural.</li>
+          <li>Sirve como base para definir luego su filosofía de caza y su motivación principal.</li>
+        </ul>
+        <p><strong>AMBICIÓN: </strong>Es la gran meta personal que impulsa a tu personaje a lo largo de toda la crónica. Es un objetivo a largo plazo.</p>
+        <p><strong>DESEO: </strong>Es un impulso o una meta inmediata que tu personaje quiere cumplir en la sesión actual. Es un objetivo a corto plazo</p>
+        <P><strong>PIEDRAS DE TOQUE: </strong>Son personas reales y mortales que representan la conexión del Cazador con su vida normal, su empatía y aquello por lo que lucha. Los Cazadores suelen tener entre uno y tres, pero se pueden tener más, a riesgo del jugador.</P>
+      </div>
+    </details>
+        
+<details>
+  <summary>
+    <div class="summary-header">
+      <span class="summary-title">ESCOGE TU CREDO Y DETERMINACIÓN</span>
+      <span class="summary-desc">Piensa en el Credo como su perspectiva de cómo caza lo sobrenatural y en la Determinación como un por qué caza y su motivación.</span>
+    </div>
+  </summary>
+  <div class="details-content">
+    <details>
+      <summary>
+        <div class="summary-header">
+          <span class="summary-title">CLANDESTINOS</span>
+          <span class="summary-desc">Algunos Cazadores comienzan en el lado equivocado de las costumbres sociales y eso les proporciona una
+          perspectiva única de cómo derribar a los terrores nocturnos que están jodiendo a alguien que creen que les pertenece. 
+          Para estos Cazadores, los métodos convencionales no están disponibles o no son deseabes.</span>
+        </div>
+      </summary>
+      <div class="details-content">
+        <h5>PERSONALIDAD</h5>
+        <ul>
+          <p>Astutos, desconfiados, adaptables y <em>callejeros.</em> Saben que los monstruos controlan las instituciones oficiales, así que prefieren moverse fuera del sistema.</p>
+        </ul>
+        <H4>TÁCTICAS</H4>
+        <ul>
+          <p>Usan el sigilo, el sabotaje, el robo de identidad, informantes, el mercado negro y la manipulación social para aislar a su presa y dejarla sin recursos.</p>
+        </ul>
+        <h4>PELIGROS</h4>
+        <ul>
+          <p>Vivir en la ilegalidad los pone constantemente en la mira de la ley y del crimen organizado (que muchas veces está controlado por vampiros u otras criaturas). La paranoia puede llevarlos a ocultar información incluso a sus propios aliado</p>
+        </ul>
+        <h4>ARQUETIPOS</h4>
+        <ul>
+          <p>Son ejemplos concretos de personajes. No representan clases ni reglas rígidas ni dan bonificadores, son solo plantillas narrativas e inspiraciones que muestran cómo un humano común termina cazando monstruos desde su profesión o estilo de vida.</p>
+        <ul>
+          <li><strong>Sicario: </strong>Un asesino a sueldo del mundo criminal que aceptó un encargo aparentemente normal, descubrió que su objetivo no era humano y decidió cambiar de bando.</li>
+          <li><strong>Galerista: </strong>Una figura del mundo del arte o el coleccionismo que notó la desaparición de artistas y la presencia de mecenas inquietantes, rastreando una red depredadora.</li>
+          <li><strong>Traficante: </strong>Un traficante acostumbrado a mover mercancía ilegal que descubrió que dos facciones sobrenaturales usaban sus rutas para traficar con personas.</li>
+          <li><stong>Topo: </stong>Un infiltrado experto en identidades falsas que se gana la confianza de sirvientes, cultos o redes humanas controladas por monstruos para sabotearlos desde dentro.</li>
+        </ul>
+        </ul>
+        <h4>RECOMENDACIONES</h4>
+        <ul>
+          <li><strong>Facultades Sugeridas: </strong>Arsenal, Equipamiento Improvisado, Flota, Frustrar lo Antinatural</li>
+          <li><strong>Determinaciones Comunes: </strong></li>
+          <ul>
+            <li><strong>Envidia: </strong>
+              ¿Por qué los monstruos tienen tan increíbles ventajas? El Cazador se unirá a la noche o morirá intentándolo.</li>
+                <ul>
+                  <li><strong>Redención: </strong>Ganarse el favor de la presa o procurarse muestras de su poder.</li>
+                </ul>
+            <li><strong>Juramento: </strong>
+              El Cazador ha hecho un juramento contra todas las criaturas de la noche y no se detendrá hasta haberlo cumplido: su palabra es su promesa.</li>
+                <ul>
+                  <li><strong>Redención: </strong>La célula debe ayudar al Cazador a mantener activamente su juramento o facilitar su cumplimiento.</li>
+                </ul>
+            <li><strong>Venganza: </strong>
+              El Cazador o alguien cercano a él ha sido herido por la presa u otros de su clase. Se ha de equilibrar la balanza.</li>
+                <ul>
+                  <li><strong>Redención: </strong>La célula debe herir a su presa (o a una criatura similar) directa o indirectamente</li>
+                </ul>
+          </ul>
+          <li><strong>Campos de Dados de Desesperaciones: </strong>Sigilo y subterfugio en servicio de la Caza.</li>
+        </ul>
+      </div>
+    </details>
+    </div>
+</details>
+
+  </div>          
+  </details>
+
+  <details>
+    <summary>
+      <div class="summary-header">
+        <span class="summary-title">DISTRIBUYE TUS ATRIBUTOS</span>
+        <span class="summary-desc">Los Atributos indican el potencial en bruto de un personaje, su habilidad básica para interactuar con el mundo y otros en él.</span>
+      </div>
+    </summary>
+    <div class="details-content">
+            <h4>Distribución de Atributos</h4>
+          <ul>
+            <li><strong>Marca un Atributo a 4, tres Atributos a 3, cuatro Atributos a 2, un Atributo a 1.</strong></li>
+            <li><strong>Marca Salud (Resistencia + 3):</strong> mide el bienestar físico de un personaje.</li>
+            <li><strong>Marca tu Fuerza de Voluntad (Compostura + Resolución):</strong> mide la con­ fianza de un personaje, su estabili­ dad mental y su competencia para superar adversidades.</li>
+          </ul>
+      <h4>Tipos de Atributos</h4>
+      
+      <p><strong>Los Atributos Físicos</strong> miden la fuerza, la agilidad y la resistencia general de un personaje. Los Cazadores fuertes,
+rápidos o duros no tienen por qué ser musculosos, gráciles ni corpulentos. Algunos de los Cazadores más letales pueden parecer delgaduchos o flacos en lugar de fornidos.</p>
+          <ul>
+            <li><strong>Fuerza</strong> rige cuánto puedes levantar, lo fuerte que puedes golpear y cuánta fuerza puedes obligar a ejercer a tu cuerpo.</li>
+            <li><strong>Destreza</strong> gobierna tu agilidad y tu gracilidad, lo rápido que puedes apartarte de violencia que se dirige hacia ti y lo fina que es tu psicomotricidad cuando vas contrarreloj.</li>
+            <li><strong>Resistencia</strong> es tu aguante físico, la que absorbe el daño físico, como el de una bala o las fulminantes garras de un hombre lobo, y te permite perseverar a pesar de peligros y arduos esfuerzos.</li>
+          </ul>
+      <p><strong>Los Atributos Sociales</strong> determinan las primeras impresiones; además de la capacidad de un personaje para encantar, inspirar y motivar a otros. Ciertas criaturas espirituales o incorpóreas de alguna otra forma también responden bien a la destreza social, cuando se puede encontrar algo en común con ellas.</p>
+        <ul>
+          <li><strong>Carisma</strong> mide tu encanto, gracia y sex appeal naturales. Si lo tienes, atraes a la gente. No depende de ser bien parecido, para ello hay un <strong>Mérito</strong> específico.</li>
+          <li><strong>Manipulación</strong> es tu capacidad de convencer a otros de tu punto de vista, mentir de forma convincente y marcharte tras timar a alguien sin que nadie se dé cuenta.</li>
+          <li><strong>Compostura</strong> te permite mantener la calma, controlar tus emociones y calmar a los demás a pesar de su ansiedad. También representa tu capacidad de con­ servar la sangre fría en cualquier situación, desde tiroteos a encuen­tros íntimos.</li>
+        </ul>
+      <p><strong>Los Atributos Mentales</strong> represen­tan la capacidad para aprender, la intuición y la concentración. Unos Atributos Mentales altos pueden ser indicativo de un genio natural, una educación excelente o un ardiente deseo de saber por qué. Los Atributos Mentales bajos pueden derivar de la inocencia, la ignorancia o la simple incapacidad para pensar.</p>
+      <ul>
+        <li><strong>Inteligencia</strong> mide tu capacidad para el razonamiento, la inves­tigación y la aplicación de la lógica. Puedes recordar y analizar información a partir de libros o de tus sentidos.</li>
+        <li><strong>Astucia</strong> indica la capacidad para pensar con ra­pidez y reaccionar de forma correcta con información escasa.</li>
+        <li><strong>Resolución</strong> proporciona atención y determinación. Además mide la con­centración y la fortaleza mental.</li>
+      </ul>
+        </div>
+        </details>
+              
+      
+    <details>
+      <summary>
+        <div class="summary-header">
+          <span class="summary-title">DISTRIBUYE HABILIDADES</span>
+          <span class="summary-desc">Descripción breve</span>
+        </div>
+      </summary>
+      <div class="details-content">
+        <ul>
+            <li><strong>Polifacético: </strong>Una Habilidad a 3, ocho Habilidades a 2, diez Habilidades a 1.</li>
+            <li><strong>Equilibrado: </strong>Tres Habilidades a 3, cinco Habilidades a 2, siete Habilidades a 1.</li>
+            <li><strong>Especialista: </strong>Una Habilidad a 4, tres Habilidades a 3, tres Habilidades a 2, tres Habilidades a 1.</li>
+          </ul>
+        </div>
+    </details>
+      
+<details>
+      <summary>
+        <div class="summary-header">
+          <span class="summary-title">ELIGE TUS VENTAJAS Y FACULTADES</span>
+          <span class="summary-desc">Descripción breve</span>
+        </div>
+      </summary>
+      <div class="details-content">
+        <ul>
+            <li>7 puntos de ventajas, 2 puntos de Defectos.</li>
+            <li>2 Facultades + 1 Beneficio "o" 1 Facultad + 2 Beneficios.</li>
+          </ul>
+        </div>
+    </details>
+  
+    </div>
+  </details>
+             
+      
+    </article>
+  </main>
+
+  <footer>
+    ARCHIVO DE ROL · BIBLIOTECA PERSONAL
+  </footer>
+</body>
+</html>
